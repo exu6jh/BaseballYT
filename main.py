@@ -1,5 +1,6 @@
 import csv, time
 import yt_dlp
+from yt_dlp.utils import DateRange
 from identifiers import ignore, special_games
 from parse_title import Schedule, rank_candidates, best_candidate, phrase_matcher, normalize
 
@@ -16,7 +17,7 @@ def seconds_to_timestamp(duration):
 
 def describe(candidate):
     game = candidate.game
-    dh = f" (game {game.num})" if game.num > 1 else ""
+    dh = f" (game {game.num})" if game.num else ""
     return f"{game.day:%Y/%m/%d} {game.away} @ {game.home}{dh} [score {candidate.score}]"
 
 def report(title, timestamp, candidates):
@@ -54,7 +55,7 @@ def main():
                 candidates = rank_candidates(title, schedule)
                 report(title, timestamp, candidates)
         print("\nWaiting a few seconds to space out yt-dlp calls.\n")
-        time.sleep(5)
+        time.sleep(3)
     print(f"Finished processing {len(sources)} sources.")
 
 if __name__ == "__main__":

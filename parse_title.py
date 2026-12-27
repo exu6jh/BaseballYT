@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path
 from identifiers import teamdict
 
-GAMES_DIR = Path(__file__).resolve().parent / "games"
+SCHEDULES_DIR = Path(__file__).resolve().parent / "schedules"
 
 # ---------------------------------------------------------------------------
 # Schedule
@@ -23,22 +23,20 @@ class Game:
     day: date
     away: str
     home: str
-    num: int  # 2 for the second game of a doubleheader, otherwise 1
+    num: int  # 1 or 2 for the games of a doubleheader, otherwise 0
 
 class Schedule:
-    def __init__(self, games_dir=GAMES_DIR):
+    def __init__(self, schedules_dir=SCHEDULES_DIR):
         self.by_date = {}  # date -> [Game]
         self.by_year = {}  # year -> [Game]
         self.active = {}   # year -> {team codes that played that year}
-        for file in sorted(Path(games_dir).glob("*.csv")):
+        for file in sorted(Path(schedules_dir).glob("*.csv")):
             year = int(file.stem)
             with open(file, newline='', encoding='utf-8') as gamecsv:
-                for raw_date, away, home in csv.reader(gamecsv):
+                for raw_date, away, home, num in csv.reader(gamecsv):
                     day = date(*map(int, raw_date.split("/")))
-                    on_day = self.by_date.setdefault(day, [])
-                    num = 1 + sum(1 for g in on_day if {g.away, g.home} == {away, home})
-                    game = Game(day, away, home, num)
-                    on_day.append(game)
+                    game = Game(day, away, home, int(num))
+                    self.by_date.setdefault(day, []).append(game)
                     self.by_year.setdefault(year, []).append(game)
                     self.active.setdefault(year, set()).update((away, home))
         self.years = set(self.by_year)
