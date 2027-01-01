@@ -10,7 +10,9 @@ Vetted videos can be found at [all_videos.csv](all_videos.csv). Entries are form
 Postseason and All-Star Games are purposefully excluded both for ease of parsing, and because they are easy to search directly.
 
 ## Timeframe
-The original purpose of this project was to locate videos for games in Retrosheet that were or are missing data. The vast majority of said missing data (missing fielding data, pitch data, etc.) occurs prior to 2000, and so only videos for that timeframe are available right now. I am in the process of adding video from 2000 onwards.
+The original purpose of this project was to locate videos for games in Retrosheet that were or are missing data. The vast majority of said missing data (missing fielding data, pitch data, etc.) occurs prior to 2000, and so only videos for that timeframe are available right now.
+
+I am in the process of adding video from 2000 onwards, although in general games prior to 2000 will be the most strongly vetted.
 
 ## Disclaimer
 Games are identified from titles through keyword searching, and some games may be missed.
